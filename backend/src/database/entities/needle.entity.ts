@@ -5,7 +5,7 @@ import { NeedleType } from './needle-type.entity';
 @Entity('needles')
 export class Needle extends BaseDictionary {
   @Column({ type: 'varchar', length: 50 })
-  category: string; // 'venous' | 'arterial'
+  category: string;
 
   @Column({ type: 'uuid', nullable: true })
   typeId: string;

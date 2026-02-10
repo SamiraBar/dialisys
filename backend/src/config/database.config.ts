@@ -16,6 +16,7 @@ export class DatabaseConfig implements TypeOrmOptionsFactory {
       password: this.configService.get('DATABASE_PASSWORD', 'postgres'),
       database: this.configService.get('DATABASE_NAME', 'dialysis'),
       entities: [__dirname + '/../**/*.entity{.ts,.js}'],
+        autoLoadEntities: true,
       synchronize: this.configService.get('NODE_ENV') !== 'production',
       logging: this.configService.get('NODE_ENV') === 'development',
     };
