@@ -2,24 +2,28 @@ import apiClient from './client';
 import type { DictionaryName, BaseDictionary } from '@/types';
 
 export const dictionariesApi = {
-  getAll: async (name: DictionaryName, query?: string) => {
-    const params = query ? { q: query } : {};
-    return apiClient.get(`/dict/${name}`, { params });
-  },
+    async getAll(name: DictionaryName, query?: string): Promise<BaseDictionary[]> {
+        const params = query ? { q: query } : {};
+        const res = await apiClient.get<BaseDictionary[]>(`/dict/${name}`, { params });
+        return res.data;
+    },
 
-  getOne: async (name: DictionaryName, id: string) => {
-    return apiClient.get(`/dict/${name}/${id}`);
-  },
+    async getOne(name: DictionaryName, id: string): Promise<BaseDictionary> {
+        const res = await apiClient.get<BaseDictionary>(`/dict/${name}/${id}`);
+        return res.data;
+    },
 
-  create: async (name: DictionaryName, data: Partial<BaseDictionary>) => {
-    return apiClient.post(`/dict/${name}`, data);
-  },
+    async create(name: DictionaryName, data: Partial<BaseDictionary>): Promise<BaseDictionary> {
+        const res = await apiClient.post<BaseDictionary>(`/dict/${name}`, data);
+        return res.data;
+    },
 
-  update: async (name: DictionaryName, id: string, data: Partial<BaseDictionary>) => {
-    return apiClient.put(`/dict/${name}/${id}`, data);
-  },
+    async update(name: DictionaryName, id: string, data: Partial<BaseDictionary>): Promise<BaseDictionary> {
+        const res = await apiClient.put<BaseDictionary>(`/dict/${name}/${id}`, data);
+        return res.data;
+    },
 
-  delete: async (name: DictionaryName, id: string) => {
-    return apiClient.delete(`/dict/${name}/${id}`);
-  },
+    async delete(name: DictionaryName, id: string): Promise<void> {
+        await apiClient.delete(`/dict/${name}/${id}`);
+    },
 };
