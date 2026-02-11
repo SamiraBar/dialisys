@@ -81,6 +81,11 @@ export interface DialysisSession {
   anticoagulationVolume?: number;
   postSessionPrescriptions?: PostSessionPrescription[];
   homeTreatments?: HomeTreatment[];
+  recommendationText?: string;
+  physicianRecommendation?: string;
+  signedAt?: string;
+  physicianName?: string;
+  physicianPosition?: string;
   createdAt?: string;
   updatedAt?: string;
 }

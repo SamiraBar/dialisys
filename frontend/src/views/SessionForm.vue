@@ -5,6 +5,8 @@
         @formulate="handleFormulateSession"
     />
 
+    <PostSessionPrescriptions @open-dictionary="openDictionaryModal" />
+
     <DictionaryModal
         v-model:visible="dictionaryModal.visible"
         :dictionary-name="dictionaryModal.name"
@@ -22,6 +24,7 @@ import { useSessionStore } from '@/stores/session';
 import DictionaryModal from '@/components/dictionaries/DictionaryModal.vue';
 import SessionParameters from '@/components/session/SessionParameters.vue';
 import type { DictionaryName } from '@/types';
+import PostSessionPrescriptions from "@/components/session/PostSessionPrescriptions.vue";
 
 const dictionariesStore = useDictionariesStore();
 const sessionStore = useSessionStore();
