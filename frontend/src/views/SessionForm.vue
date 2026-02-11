@@ -7,6 +7,12 @@
 
     <PostSessionPrescriptions @open-dictionary="openDictionaryModal" />
 
+    <HomeTreatments @open-dictionary="openDictionaryModal" />
+
+    <Recommendations />
+
+    <SessionFooter @save="handleSave" />
+
     <DictionaryModal
         v-model:visible="dictionaryModal.visible"
         :dictionary-name="dictionaryModal.name"
@@ -25,6 +31,9 @@ import DictionaryModal from '@/components/dictionaries/DictionaryModal.vue';
 import SessionParameters from '@/components/session/SessionParameters.vue';
 import type { DictionaryName } from '@/types';
 import PostSessionPrescriptions from "@/components/session/PostSessionPrescriptions.vue";
+import HomeTreatments from "@/components/session/HomeTreatments.vue";
+import Recommendations from "@/components/session/Recommendations.vue";
+import SessionFooter from "@/components/session/SessionFooter.vue";
 
 const dictionariesStore = useDictionariesStore();
 const sessionStore = useSessionStore();
