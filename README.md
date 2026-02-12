@@ -25,10 +25,6 @@
 - **Ant Design Vue** - UI библиотека
 - **Vite** - сборщик
 
-### Infrastructure
-- **Docker & Docker Compose** - контейнеризация
-- **Nginx** - reverse proxy
-
 ## 📁 Структура проекта
 
 ```
@@ -40,7 +36,6 @@ dialysis-app/
 │   │   ├── dictionaries/ # Модуль справочников
 │   │   ├── sessions/     # Модуль сеансов
 │   │   └── main.ts
-│   ├── Dockerfile
 │   └── package.json
 │
 ├── frontend/             # Vue 3 приложение
@@ -51,11 +46,8 @@ dialysis-app/
 │   │   ├── types/       # TypeScript типы
 │   │   ├── views/       # Страницы
 │   │   └── main.ts
-│   ├── Dockerfile
-│   ├── nginx.conf
 │   └── package.json
 │
-├── docker-compose.yml    # Docker композиция
 └── package.json         # Root package.json
 ```
 
@@ -67,9 +59,6 @@ dialysis-app/
 # Клонировать репозиторий
 git clone <repository-url>
 cd dialysis-app
-
-# Запустить все сервисы
-docker-compose up --build
 
 # Приложение будет доступно на:
 # Frontend: http://localhost:80
@@ -231,16 +220,6 @@ DELETE /api/sessions/:id      # Удалить
 ```bash
 # Установить все зависимости
 npm run install:all
-
-# Запустить backend и frontend одновременно
-npm run dev
-
-# Собрать проекты
-npm run build
-
-# Docker команды
-npm run docker:up
-npm run docker:down
 ```
 
 ### Переменные окружения
